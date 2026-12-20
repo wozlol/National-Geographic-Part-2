@@ -58,6 +58,7 @@ Country facts come from `countries.json`, a snapshot of all 196 sovereign states
 | `styles.css` | Styles |
 | `countries.json` | Country facts snapshot from Wikidata |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Tab and home screen icons |
+| `forest.webp` | Opening photo, shown until a country is looked up |
 
 ## Run It
 
@@ -65,4 +66,4 @@ Open `index.html` through any static web server, for example `python3 -m http.se
 
 ## Data
 
-Country facts from [Wikidata](https://www.wikidata.org/) (CC0). Answers quote [Wikipedia](https://en.wikipedia.org/) (CC BY-SA 4.0), with a link to each source. Built by [woz.lol](https://woz.lol).
+Country facts from [Wikidata](https://www.wikidata.org/) (CC0). Answers quote [Wikipedia](https://en.wikipedia.org/) (CC BY-SA 4.0), with a link to each source. Opening photo of Doi Pui, Thailand by [Vyacheslav Argenberg](https://commons.wikimedia.org/wiki/File:Doi_Pui_mountains,_Chiang_Mai,_Thailand.jpg) (CC BY 4.0). Built by [woz.lol](https://woz.lol).

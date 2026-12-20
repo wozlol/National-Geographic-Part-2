@@ -208,6 +208,7 @@ function exploreCountry() {
     return;
   }
   errorEl.classList.add("hidden");
+  document.getElementById("introPhoto").classList.add("hidden");
   currentCountry = country;
   const name = displayName(country);
   countryNameEl.textContent = name;

@@ -398,3 +398,30 @@ body {
 #suggestionsBottom {
   margin-top: -4px;
 }
+
+/* Forested hillside shown in the flag area until a country is looked up */
+.intro-photo {
+  margin: 0 0 20px;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid rgba(255, 199, 44, 0.4);
+}
+
+.intro-photo figcaption {
+  margin-top: 6px;
+  text-align: right;
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(243, 236, 216, 0.6);
+}
+
+.intro-photo figcaption a {
+  color: inherit;
+}
