@@ -380,3 +380,58 @@ body {
   .search-row { flex-direction: column; }
   .bubble { max-width: 100%; }
 }
+
+/* ==========================================================
+   ANSWER MACHINE: the fixed steps behind every answer
+   ========================================================== */
+.machine {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  counter-reset: step;
+}
+
+.machine li {
+  counter-increment: step;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 199, 44, 0.35);
+  color: rgba(243, 236, 216, 0.55);
+  font-family: var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.machine li::before {
+  content: counter(step) ". ";
+}
+
+.machine li.passed {
+  color: var(--parchment);
+  border-color: var(--yellow-dim);
+}
+
+.machine li.active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.machine li.failed {
+  background: rgba(193, 68, 14, 0.25);
+  border-color: var(--rust);
+  color: #FFD9C4;
+}
+
+.bubble-source {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-label);
+  letter-spacing: 0.04em;
+  font-size: 13px;
+  color: var(--forest);
+}
