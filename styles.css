@@ -53,7 +53,7 @@ body {
 .eyebrow {
   font-family: var(--font-label);
   letter-spacing: 0.28em;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--yellow);
   margin: 0 0 6px;
 }
@@ -61,14 +61,14 @@ body {
 .title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(32px, 6vw, 44px);
+  font-size: clamp(36px, 6.5vw, 50px);
   letter-spacing: 0.02em;
   margin: 0;
 }
 
 .subtitle {
   font-family: var(--font-label);
-  font-size: 15px;
+  font-size: 17px;
   color: var(--parchment-dim);
   margin: 8px 0 0;
   font-style: italic;
@@ -85,7 +85,7 @@ body {
   display: block;
   font-family: var(--font-label);
   letter-spacing: 0.08em;
-  font-size: 13px;
+  font-size: 15px;
   text-transform: uppercase;
   color: var(--yellow);
   margin-bottom: 8px;
@@ -103,7 +103,7 @@ body {
   background: var(--parchment);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 #countryInput:focus {
@@ -120,7 +120,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 15px;
+  font-size: 17px;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -142,7 +142,7 @@ body {
 }
 
 .compass {
-  font-size: 20px;
+  font-size: 22px;
   animation: spin 1.4s linear infinite;
   display: inline-block;
 }
@@ -164,7 +164,7 @@ body {
   color: #FFD9C4;
   padding: 14px 16px;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
 }
 
 /* ==========================================================
@@ -183,14 +183,46 @@ body {
   max-height: 180px;
   border: 1px solid rgba(255, 199, 44, 0.4);
   display: block;
-  margin-bottom: 16px;
   background: var(--parchment-dim);
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 62%;
+}
+
+/* Flag on the left, the country outline centered in the space to its right */
+.flag-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.shape-box {
+  flex: 1 1 0;
+  align-self: stretch;
+  position: relative;
+  min-height: 90px;
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shape path {
+  fill: rgba(255, 199, 44, 0.85);
+  stroke: var(--yellow);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .country-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 28px;
+  font-size: 32px;
   margin: 0 0 18px;
   color: var(--parchment);
 }
@@ -207,7 +239,7 @@ body {
   font-family: var(--font-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--yellow);
   margin-bottom: 4px;
 }
@@ -215,7 +247,7 @@ body {
 .stat dd,
 .languages-block dd {
   margin: 0;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 500;
 }
 
@@ -231,7 +263,7 @@ body {
   text-align: center;
   margin-top: 24px;
   font-family: var(--font-label);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.06em;
   color: var(--parchment-dim);
 }
@@ -250,7 +282,7 @@ body {
 .guide-eyebrow {
   font-family: var(--font-label);
   letter-spacing: 0.28em;
-  font-size: 12px;
+  font-size: 14px;
   color: var(--yellow);
   margin: 0 0 4px;
 }
@@ -258,7 +290,7 @@ body {
 .guide-title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 22px;
+  font-size: 24px;
   margin: 0 0 16px;
   color: var(--parchment);
 }
@@ -268,7 +300,7 @@ body {
   color: var(--ink);
   padding: 16px 18px;
   margin-bottom: 18px;
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.55;
   min-height: 56px;
   white-space: pre-wrap;
@@ -292,7 +324,7 @@ body {
   background: var(--parchment);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 #questionInput:focus {
@@ -309,7 +341,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 15px;
+  font-size: 17px;
   cursor: pointer;
   transition: background 0.15s ease;
 }
@@ -334,7 +366,7 @@ body {
   font-family: var(--font-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 13px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -354,7 +386,7 @@ body {
 .bubble {
   max-width: 85%;
   padding: 10px 14px;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1.5;
   white-space: pre-wrap;
 }
@@ -387,7 +419,7 @@ body {
   margin-top: 8px;
   font-family: var(--font-label);
   letter-spacing: 0.04em;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--forest);
 }
 
@@ -417,7 +449,7 @@ body {
   margin-top: 6px;
   text-align: right;
   font-family: var(--font-label);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.04em;
   color: rgba(243, 236, 216, 0.6);
 }

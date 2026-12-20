@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=202612192038">
+  <link rel="stylesheet" href="styles.css?v=202612192054">
 </head>
 <body>
 
@@ -61,7 +61,10 @@
       <!-- RESULT CARD -->
       <section id="resultCard" class="result-card hidden" aria-live="polite">
 
-        <img id="flagImg" class="flag" src="" alt="">
+        <div class="flag-row">
+          <img id="flagImg" class="flag" src="" alt="">
+          <div class="shape-box"><svg id="shapeSvg" class="shape" viewBox="0 0 100 100" role="img" aria-label=""><path id="shapePath" d=""/></svg></div>
+        </div>
 
         <h2 id="countryName" class="country-name"></h2>
 
@@ -140,6 +143,6 @@
 
   </div>
 
-  <script src="script.js?v=202612192038"></script>
+  <script src="script.js?v=202612192054"></script>
 </body>
 </html>

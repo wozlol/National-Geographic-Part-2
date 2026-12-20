@@ -128,7 +128,14 @@ const STOP_WORDS = new Set("a an the is are was were be been of in on at to for 
 // --- Start-up ------------------------------------------------------
 init();
 
+// Country outlines, built once from Natural Earth borders (public domain), one SVG path per country code
+let shapes = {};
+
 async function init() {
+  fetch("shapes.json").then((r) => r.json()).then((d) => {
+    shapes = d;
+    if (currentCountry) showShape(currentCountry, displayName(currentCountry));
+  }).catch(() => {});
   const response = await fetch("countries.json");
   countries = await response.json();
   for (const c of countries) {
@@ -196,6 +203,14 @@ function findCountry(typed) {
   return hit ? hit.c : null;
 }
 
+function showShape(country, name) {
+  const d = shapes[country.iso2.toLowerCase()] || "";
+  document.getElementById("shapePath").setAttribute("d", d);
+  const svg = document.getElementById("shapeSvg");
+  svg.setAttribute("aria-label", d ? `Outline of ${name}` : "");
+  svg.parentElement.classList.toggle("hidden", !d);
+}
+
 function exploreCountry() {
   const typed = countryInput.value.trim();
   if (!typed) return;
@@ -214,6 +229,7 @@ function exploreCountry() {
   countryNameEl.textContent = name;
   flagImg.src = `https://flagcdn.com/w320/${country.iso2}.png`;
   flagImg.alt = `Flag of ${name}`;
+  showShape(country, name);
   capitalEl.textContent = country.capital.join(", ") || "None";
   regionEl.textContent = country.continent.join(", ") || "Unknown";
   populationEl.textContent = country.population ? country.population.toLocaleString() : "Unknown";
