@@ -23,12 +23,17 @@ def dp(pts, eps):
     return dp(pts[:i+1], eps)[:-1] + dp(pts[i:], eps)
 
 out = {}
+best = {}
 for f in feats:
     p = f['properties']
     iso = p['ISO_A2_EH'] if p['ISO_A2'] in ('-99', None) else p['ISO_A2']
     if p.get('ADM0_A3') == 'TWN' or p.get('ISO_A3_EH') == 'TWN': iso = 'TW'
-    if iso not in want or iso in out: continue
+    if iso not in want: continue
     rs = [[list(pt) for pt in r] for r in rings(f['geometry'])]
+    # Some codes are shared with small territories (AU with Ashmore and Cartier Islands): keep the biggest
+    size = sum(area(r) for r in rs)
+    if iso in best and best[iso] >= size: continue
+    best[iso] = size
     # Countries that cross the date line (Russia, Fiji, Kiribati): move western points east
     lons = [pt[0] for r in rs for pt in r]
     if max(lons) - min(lons) > 180:
@@ -38,6 +43,17 @@ for f in feats:
     # Keep pieces at least 1% of the largest, so tiny islets do not shrink the main shape (island nations keep their islands)
     big = max(area(r) for r in rs)
     keep = [r for r in rs if area(r) >= big*0.01] if len(rs) > 12 else rs
+    # When one piece is most of the country, drop far-off pieces (overseas territories, remote islands), as atlases do
+    main = max(rs, key=area)
+    if big >= 0.5*sum(area(r) for r in rs):
+        mx0, mx1 = min(x for x, y in main), max(x for x, y in main)
+        my0, my1 = min(y for x, y in main), max(y for x, y in main)
+        reach = 0.3*max(mx1-mx0, my1-my0)
+        def near(r):
+            gx = max(mx0-max(x for x, y in r), min(x for x, y in r)-mx1, 0)
+            gy = max(my0-max(y for x, y in r), min(y for x, y in r)-my1, 0)
+            return max(gx, gy) <= reach
+        keep = [r for r in keep if near(r)]
     lat0 = sum(pt[1] for r in keep for pt in r)/sum(len(r) for r in keep)
     k = math.cos(math.radians(lat0))
     proj = [[(pt[0]*k, -pt[1]) for pt in r] for r in keep]
