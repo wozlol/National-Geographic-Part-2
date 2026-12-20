@@ -14,8 +14,10 @@
    answer (until the Wikipedia article itself changes), so the
    answers are instant, predictable and safe, and cost no tokens.
 
-   Country facts come from countries.json, a snapshot built from
-   Wikidata, so looking up a country costs no network request.
+   The country list is built into the page. Each country's facts
+   (from Wikidata) and outline (from Natural Earth) are one file of
+   about 1 KB, fetched only when that country is looked up.
+   tools/build.py rebuilds all of it in one command.
    Answers come from the public Wikipedia API, straight from the
    visitor's browser. The page needs no key and no server of its own.
    ============================================================ */
@@ -48,14 +50,7 @@ let countries = [];
 let currentCountry = null;
 const articleCache = new Map();
 
-// --- Short names people type, and display names ------------------
-const DISPLAY_NAMES = {
-  "People's Republic of China": "China",
-  "Kingdom of the Netherlands": "Netherlands",
-  "Republic of Ireland": "Ireland",
-  "Federated States of Micronesia": "Micronesia",
-};
-
+// --- Short names people type ---------------------------------------
 const ALIASES = {
   "china": "People's Republic of China",
   "prc": "People's Republic of China",
@@ -128,21 +123,31 @@ const STOP_WORDS = new Set("a an the is are was were be been of in on at to for 
 // --- Start-up ------------------------------------------------------
 init();
 
-// Country outlines, built once from Natural Earth borders (public domain), one SVG path per country code
-let shapes = {};
+// The country list is written into the page by tools/build.py, so nothing loads before a lookup.
+// Each country's facts and outline are one small file, data/<code>.json, fetched on lookup and kept.
+const DATA_VERSION = "202612192114";
+const factsCache = new Map();
+let lookupCount = 0;
 
-async function init() {
-  fetch("shapes.json?v=202612192100").then((r) => r.json()).then((d) => {
-    shapes = d;
-    if (currentCountry) showShape(currentCountry, displayName(currentCountry));
-  }).catch(() => {});
-  const response = await fetch("countries.json?v=202612192100");
-  countries = await response.json();
-  for (const c of countries) {
-    const option = document.createElement("option");
-    option.value = displayName(c);
-    countryList.appendChild(option);
+function init() {
+  countries = [...countryList.options].map((o) => ({
+    name: o.dataset.full || o.value,
+    display: o.value,
+    iso2: o.dataset.c,
+    wiki: o.dataset.wiki || o.value,
+  }));
+}
+
+async function loadFacts(country) {
+  if (!factsCache.has(country.iso2)) {
+    const request = fetch(`data/${country.iso2}.json?v=${DATA_VERSION}`).then((r) => {
+      if (!r.ok) throw new Error("facts " + r.status);
+      return r.json();
+    });
+    factsCache.set(country.iso2, request);
+    request.catch(() => factsCache.delete(country.iso2));
   }
+  Object.assign(country, await factsCache.get(country.iso2));
 }
 
 searchBtn.addEventListener("click", exploreCountry);
@@ -160,9 +165,9 @@ for (const el of [suggestionsEl, suggestionsBottomEl]) {
   });
 }
 
-// --- Country lookup, from the local snapshot -----------------------
+// --- Country lookup, from the list in the page -----------------------
 function displayName(c) {
-  return DISPLAY_NAMES[c.name] || c.name;
+  return c.display;
 }
 
 function normalize(text) {
@@ -204,14 +209,14 @@ function findCountry(typed) {
 }
 
 function showShape(country, name) {
-  const d = shapes[country.iso2.toLowerCase()] || "";
+  const d = country.shape || "";
   document.getElementById("shapePath").setAttribute("d", d);
   const svg = document.getElementById("shapeSvg");
   svg.setAttribute("aria-label", d ? `Outline of ${name}` : "");
   svg.parentElement.classList.toggle("hidden", !d);
 }
 
-function exploreCountry() {
+async function exploreCountry() {
   const typed = countryInput.value.trim();
   if (!typed) return;
   const country = findCountry(typed);
@@ -223,6 +228,20 @@ function exploreCountry() {
     return;
   }
   errorEl.classList.add("hidden");
+  const lookup = ++lookupCount;
+  // Start the article now, alongside the facts, so the first answer is quick
+  getArticle(country.wiki).catch(() => {});
+  loadingEl.classList.remove("hidden");
+  try {
+    await loadFacts(country);
+  } catch {
+    errorEl.textContent = "The country file could not be reached. Check the connection and try again.";
+    errorEl.classList.remove("hidden");
+    return;
+  } finally {
+    loadingEl.classList.add("hidden");
+  }
+  if (lookup !== lookupCount) return; // a newer lookup started while this file loaded
   document.getElementById("introPhoto").classList.add("hidden");
   currentCountry = country;
   const name = displayName(country);
@@ -242,9 +261,6 @@ function exploreCountry() {
   guideResponseEl.className = "guide-response";
   suggestionsBottomEl.classList.add("hidden");
   fieldGuideEl.classList.remove("hidden");
-
-  // Start fetching the article now, so the first answer is quick
-  getArticle(country.wiki).catch(() => {});
 }
 
 // --- The answer machine ---------------------------------------------
