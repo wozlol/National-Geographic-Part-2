@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Country Explorer</title>
-  <meta name="description" content="Look up any country and ask the field guide. Answers come from Wikipedia, picked by fixed rules, with no AI and no token costs.">
+  <meta name="description" content="Look up any country and ask the field guide. Instant answers from Wikipedia, picked by rules designed with AI, with no AI tokens per question.">
 
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,7 +87,7 @@
            ====================================================== -->
       <section id="fieldGuide" class="field-guide hidden" aria-label="Ask the Field Guide">
 
-        <p class="guide-eyebrow">FIELD GUIDE &middot; NO AI, NO TOKENS</p>
+        <p class="guide-eyebrow">FIELD GUIDE &middot; INSTANT ANSWERS</p>
         <h3 class="guide-title">Ask about <span id="guideCountryName">this country</span></h3>
 
         <!-- STRETCH (Step 9): suggested questions -->
@@ -100,6 +103,9 @@
 
         <!-- STRETCH (Step 10): conversation log for chat bubbles -->
         <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+        <!-- A second copy of the topics under the conversation, shown from the second answer on -->
+        <div id="suggestionsBottom" class="suggestions hidden" aria-label="More suggested questions"></div>
 
         <!-- CORE: the answer appears here -->
         <div id="guideResponse" class="guide-response" aria-live="polite">
@@ -117,20 +123,12 @@
           <button id="askBtn" type="button">Ask the Field Guide</button>
         </div>
 
-        <!-- The answer machine. Each step lights up as it runs, the same steps in the same order every time. -->
-        <ol id="machine" class="machine" aria-label="How the answer is found">
-          <li data-state="topic">Read Topic</li>
-          <li data-state="fetch">Get Article</li>
-          <li data-state="section">Find Section</li>
-          <li data-state="pick">Pick Sentences</li>
-          <li data-state="done">Answer</li>
-        </ol>
 
       </section>
     </main>
 
     <footer class="masthead-footer">
-      <p>Country facts from a Wikidata snapshot &middot; Answers from Wikipedia, picked by fixed rules, no AI<br>A class project, not affiliated with National Geographic</p>
+      <p>Built by <a href="https://woz.lol" target="_blank" rel="noopener">woz.lol</a>. Facts from <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>, answers from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a>.</p>
     </footer>
 
   </div>

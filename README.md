@@ -6,15 +6,17 @@ Also on GitHub Pages: https://wozlol.github.io/National-Geographic-Part-2/
 
 Look up any country, see its capital, continent, population and languages, then ask the field guide about its food, wildlife, landmarks, festivals, climate, music, history and more. Every answer comes from Wikipedia with a link to the exact section it came from.
 
-A class project from a National Geographic APIs LiveLab. Not affiliated with National Geographic.
+## A Hybrid of AI-Aided Design and Instant Answers
 
-## From AI Demo to State Machine
+This project began as an AI demo for a National Geographic APIs class project. Every question went to an AI model, which wrote an answer from scratch. That works, but every question costs tokens, needs a private key and a server to hide it, takes seconds, and can give a different answer each time it is asked.
 
-This project began as an AI demo. Every question went to a large language model, which wrote an answer from scratch. That works, but every question costs tokens, needs a private key and a server to hide it, takes seconds to answer, and can give a different answer each time it is asked.
+Now it demonstrates a hybrid: AI-aided design, and instant, valuable answers without spending AI tokens on every question, and without unpredictable, non-deterministic responses. That makes it safe. It answers only with what the sources say, and the same question always gets the same answer.
 
-This version is a demo of an adaptation: a similar, useful tool with no token costs. AI was used where it is best, for design. It helped design a small state machine once, and now that machine does the work on its own. It just ticks like a clock, with low energy and predictable results, instead of calling an AI continuously.
+AI is used where it is best, for design instead of continuously. AI helped design a state machine once, and now that machine does the work on its own. It just ticks like a clock, with low energy and predictability.
 
-Every question runs the same five steps in the same order, and the page lights each step as it runs:
+## How an Answer Is Found
+
+Every question runs the same five steps in the same order.
 
 | Step | What It Does |
 | --- | --- |
@@ -30,11 +32,12 @@ The same question about the same country always gets the same answer, until the 
 
 ## Cost and Load
 
-| | AI Version | This Version |
+| | AI on Every Question | This Version |
 | --- | --- | --- |
 | Cost per question | Tokens on every question | Nothing |
 | Keys and secrets | OpenAI key behind a server | None |
 | Server | A proxy to hide the key | None, a static page |
+| Speed | Seconds per answer | Instant once the article is loaded |
 | Requests per country | One AI call per question | One Wikipedia request per country, reused for every question |
 | Same question, same answer | No | Yes |
 
@@ -48,6 +51,7 @@ Country facts come from `countries.json`, a snapshot of all 196 sovereign states
 | `script.js` | Country lookup and the answer machine, with the topic word lists at the top |
 | `styles.css` | Styles |
 | `countries.json` | Country facts snapshot from Wikidata |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Tab and home screen icons |
 
 ## Run It
 
@@ -59,4 +63,4 @@ The original AI demo is kept on the [`ai-demo`](https://github.com/wozlol/Nation
 
 ## Data
 
-Country facts from [Wikidata](https://www.wikidata.org/) (CC0). Answers quote [Wikipedia](https://en.wikipedia.org/) (CC BY-SA 4.0), with a link to each source.
+Country facts from [Wikidata](https://www.wikidata.org/) (CC0). Answers quote [Wikipedia](https://en.wikipedia.org/) (CC BY-SA 4.0), with a link to each source. Built by [woz.lol](https://woz.lol).

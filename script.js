@@ -1,17 +1,17 @@
 /* ============================================================
    COUNTRY EXPLORER, PART 2: ASK THE FIELD GUIDE
-   No AI, no tokens, no server.
+   AI-aided design, instant answers, no AI tokens per question.
 
    The first version of this field guide sent every question to
-   an AI model. This version answers from Wikipedia with a fixed
-   set of rules, a small state machine that runs the same steps
-   in the same order for every question:
+   an AI model. This version is a hybrid: AI helped design a set
+   of rules, a small state machine that runs the same steps in
+   the same order for every question:
 
      Read Topic -> Get Article -> Find Section -> Pick Sentences -> Answer
 
    The same question about the same country always gets the same
-   answer (until the Wikipedia article itself changes). AI was
-   used to design these rules once, not to run on every question.
+   answer (until the Wikipedia article itself changes), so the
+   answers are predictable and safe, and they cost no tokens.
 
    Country facts come from countries.json, a snapshot built from
    Wikidata, so looking up a country costs no network request.
@@ -39,7 +39,7 @@ const askBtn = document.getElementById("askBtn");
 const guideResponseEl = document.getElementById("guideResponse");
 const suggestionsEl = document.getElementById("suggestions");
 const chatLogEl = document.getElementById("chatLog");
-const machineEl = document.getElementById("machine");
+const suggestionsBottomEl = document.getElementById("suggestionsBottom");
 
 const WIKI_API = "https://en.wikipedia.org/w/api.php";
 
@@ -141,12 +141,16 @@ searchBtn.addEventListener("click", exploreCountry);
 countryInput.addEventListener("keydown", (e) => { if (e.key === "Enter") exploreCountry(); });
 askBtn.addEventListener("click", askFieldGuide);
 questionInput.addEventListener("keydown", (e) => { if (e.key === "Enter") askFieldGuide(); });
-suggestionsEl.addEventListener("click", (e) => {
-  const chip = e.target.closest(".chip");
-  if (!chip) return;
-  questionInput.value = chip.dataset.question;
-  askFieldGuide();
-});
+// The bottom copy of the topics is the same buttons, shown from the second answer on
+suggestionsBottomEl.innerHTML = suggestionsEl.innerHTML;
+for (const el of [suggestionsEl, suggestionsBottomEl]) {
+  el.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    questionInput.value = chip.dataset.question;
+    askFieldGuide();
+  });
+}
 
 // --- Country lookup, from the local snapshot -----------------------
 function displayName(c) {
@@ -218,7 +222,7 @@ function exploreCountry() {
   chatLogEl.innerHTML = "";
   guideResponseEl.textContent = "Your answer will appear here.";
   guideResponseEl.className = "guide-response";
-  setMachine(null);
+  suggestionsBottomEl.classList.add("hidden");
   fieldGuideEl.classList.remove("hidden");
 
   // Start fetching the article now, so the first answer is quick
@@ -226,15 +230,6 @@ function exploreCountry() {
 }
 
 // --- The answer machine ---------------------------------------------
-function setMachine(state, failed) {
-  const order = ["topic", "fetch", "section", "pick", "done"];
-  const at = order.indexOf(state);
-  for (const li of machineEl.children) {
-    const i = order.indexOf(li.dataset.state);
-    li.className = i < at ? "passed" : i === at ? (failed ? "failed" : "active") : "";
-  }
-}
-
 async function askFieldGuide() {
   const question = questionInput.value.trim();
   if (!currentCountry) { guideResponseEl.textContent = "Explore a country first."; return; }
@@ -248,6 +243,7 @@ async function askFieldGuide() {
     const answer = await answerQuestion(currentCountry, question);
     addBubble("user", question);
     addBubble("assistant", answer.text, answer);
+    if (chatLogEl.querySelectorAll(".bubble.assistant").length >= 2) suggestionsBottomEl.classList.remove("hidden");
     guideResponseEl.className = "guide-response";
     guideResponseEl.textContent = answer.trace;
     questionInput.value = "";
@@ -299,19 +295,15 @@ function factAnswer(country, words) {
 }
 
 async function answerQuestion(country, question) {
-  setMachine("topic");
   const { topic, words } = readTopic(question);
 
   const direct = !topic && factAnswer(country, words);
   if (direct) {
-    setMachine("done");
     return { text: direct, sourceTitle: "Wikidata", sourceUrl: "https://www.wikidata.org/", trace: "Answered from the country facts, no article needed." };
   }
 
-  setMachine("fetch");
   const article = await getArticle(country.wiki);
 
-  setMachine("section");
   let source = topic && findSection(article, topic);
   if (!source && topic) {
     const sub = await getSubArticle(country, topic);
@@ -322,9 +314,7 @@ async function answerQuestion(country, question) {
     source = { title: country.wiki, section: null, text: article.sections.map((s) => s.text).join("\n") };
   }
 
-  setMachine("pick");
   const sentences = pickSentences(source.text, words, topic);
-  setMachine("done");
 
   if (!sentences.length) {
     return { text: `The field notes on ${displayName(country)} don't cover that yet. Try one of the topics above.`, trace: "No matching sentences were found." };
