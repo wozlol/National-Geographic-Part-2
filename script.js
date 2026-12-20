@@ -1,17 +1,18 @@
 /* ============================================================
-   COUNTRY EXPLORER, PART 2: ASK THE FIELD GUIDE
-   AI-aided design, instant answers, no AI tokens per question.
+   COUNTRY EXPLORER: TOKEN-FREE CHATBOT MAGIC
+   AI for the engineering and construction, not the execution.
 
-   The first version of this field guide sent every question to
-   an AI model. This version is a hybrid: AI helped design a set
-   of rules, a small state machine that runs the same steps in
-   the same order for every question:
+   This began as a class assignment where every question went to
+   an AI model. Now it is a token-free chatbot. AI helped engineer
+   and construct a small state machine once, and that machine
+   answers every question on its own, in the same steps and the
+   same order:
 
      Read Topic -> Get Article -> Find Section -> Pick Sentences -> Answer
 
    The same question about the same country always gets the same
    answer (until the Wikipedia article itself changes), so the
-   answers are predictable and safe, and they cost no tokens.
+   answers are instant, predictable and safe, and cost no tokens.
 
    Country facts come from countries.json, a snapshot built from
    Wikidata, so looking up a country costs no network request.

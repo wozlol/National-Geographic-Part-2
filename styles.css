@@ -237,7 +237,7 @@ body {
 }
 
 /* ==========================================================
-   PART 2: AI FIELD GUIDE
+   TOKEN-FREE CHATBOT
    ========================================================== */
 .field-guide {
   margin-top: 20px;
@@ -318,7 +318,7 @@ body {
 #askBtn:focus-visible { outline: 3px solid var(--parchment); outline-offset: 2px; }
 #askBtn:disabled { opacity: 0.6; cursor: wait; }
 
-/* --- STRETCH (Step 9): suggested question chips --- */
+/* --- Suggested question chips --- */
 .suggestions {
   display: flex;
   flex-wrap: wrap;
@@ -341,7 +341,7 @@ body {
 .chip:hover { background: rgba(255, 199, 44, 0.12); }
 .chip:focus-visible { outline: 2px solid var(--parchment); outline-offset: 2px; }
 
-/* --- STRETCH (Step 10): chat bubbles --- */
+/* --- Chat bubbles --- */
 .chat-log {
   display: flex;
   flex-direction: column;
