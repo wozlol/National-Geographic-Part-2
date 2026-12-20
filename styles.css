@@ -457,3 +457,8 @@ body {
 .intro-photo figcaption a {
   color: inherit;
 }
+
+/* No empty answer box before the first question */
+.guide-response:empty {
+  display: none;
+}

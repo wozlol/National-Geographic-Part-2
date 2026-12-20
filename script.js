@@ -238,7 +238,7 @@ function exploreCountry() {
 
   guideCountryNameEl.textContent = name;
   chatLogEl.innerHTML = "";
-  guideResponseEl.textContent = "Your answer will appear here.";
+  guideResponseEl.textContent = "";
   guideResponseEl.className = "guide-response";
   suggestionsBottomEl.classList.add("hidden");
   fieldGuideEl.classList.remove("hidden");
