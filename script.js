@@ -132,11 +132,11 @@ init();
 let shapes = {};
 
 async function init() {
-  fetch("shapes.json").then((r) => r.json()).then((d) => {
+  fetch("shapes.json?v=202612192100").then((r) => r.json()).then((d) => {
     shapes = d;
     if (currentCountry) showShape(currentCountry, displayName(currentCountry));
   }).catch(() => {});
-  const response = await fetch("countries.json");
+  const response = await fetch("countries.json?v=202612192100");
   countries = await response.json();
   for (const c of countries) {
     const option = document.createElement("option");
